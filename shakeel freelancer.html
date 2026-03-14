@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shakeel Freelancer – modern portfolio</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts: clean typography (Inter + fallback) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background-color: #0a0c0f;
+      color: #eaeef2;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* sections */
+    section {
+      padding: 5rem 0;
+    }
+
+    /* headings */
+    h2 {
+      font-size: 2.2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 2.5rem;
+      position: relative;
+      display: inline-block;
+    }
+    h2:after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 70px;
+      height: 4px;
+      background: #3b82f6;
+      border-radius: 4px;
+    }
+
+    /* buttons base */
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 2rem;
+      border-radius: 40px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .btn-primary {
+      background: #3b82f6;
+      color: white;
+      box-shadow: 0 8px 20px rgba(59,130,246,0.3);
+    }
+    .btn-primary:hover {
+      background: #2563eb;
+      transform: translateY(-3px);
+      box-shadow: 0 15px 30px rgba(37,99,235,0.4);
+    }
+    .btn-outline {
+      background: transparent;
+      border-color: #3b82f6;
+      color: #eaeef2;
+    }
+    .btn-outline:hover {
+      background: #1e293b;
+      border-color: #2563eb;
+      transform: translateY(-3px);
+    }
+
+    /* header / navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      background: rgba(10, 12, 15, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      z-index: 100;
+      border-bottom: 1px solid #1f2a37;
+      padding: 1rem 0;
+    }
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 1.7rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      background: linear-gradient(145deg, #fff, #94a3b8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: #cfd9e6;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover {
+      color: #3b82f6;
+    }
+    .menu-toggle {
+      display: none;
+      font-size: 1.8rem;
+      color: white;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* hero */
+    .hero {
+      padding: 4rem 0 3rem;
+    }
+    .hero-grid {
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+    .hero-content {
+      flex: 1 1 400px;
+    }
+    .hero-content h1 {
+      font-size: 3.2rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(to right, #ffffff, #b0c4de);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-tagline {
+      font-size: 1.3rem;
+      color: #b0c4de;
+      margin-bottom: 2rem;
+      font-weight: 400;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+    .hero-image {
+      flex: 0 0 280px;
+      text-align: center;
+    }
+    .profile-photo {
+      width: 280px;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 30% 70% 70% 30% / 30% 55% 45% 70%;
+      box-shadow: 0 25px 40px -10px rgba(0,0,0,0.7), 0 0 0 4px #1e2a3a inset, 0 0 0 6px #0f172a;
+      transition: transform 0.4s ease;
+      background: #2a3748;
+    }
+    .profile-photo:hover {
+      transform: scale(1.02);
+    }
+    /* Face remains natural — we keep original shape, no modifications */
+
+    /* about */
+    .about-text {
+      max-width: 850px;
+      background: #131920;
+      padding: 2.2rem;
+      border-radius: 32px;
+      border-left: 6px solid #3b82f6;
+      box-shadow: 0 20px 35px -10px #010314;
+      font-size: 1.1rem;
+      color: #d1dbe9;
+      line-height: 1.7;
+    }
+
+    /* skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+    .skill-item {
+      background: #131a22;
+      border-radius: 40px;
+      padding: 1.2rem 1.8rem;
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.5);
+      transition: all 0.2s;
+    }
+    .skill-item:hover {
+      background: #1b2532;
+      transform: scale(1.02);
+    }
+    .skill-icon {
+      font-size: 2rem;
+      min-width: 48px;
+      color: #3b82f6;
+    }
+    .skill-info {
+      flex: 1;
+    }
+    .skill-info span {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 500;
+      margin-bottom: 6px;
+      color: #e9edf2;
+    }
+    .progress-bar-bg {
+      background: #25303f;
+      height: 8px;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      background: linear-gradient(90deg, #3b82f6, #60a5fa);
+      height: 100%;
+      width: 0%; /* will be set by js or inline style later, but we set default via style attr */
+      border-radius: 20px;
+      box-shadow: 0 0 8px #3b82f6;
+      transition: width 1s ease;
+    }
+
+    /* services cards */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 2rem;
+    }
+    .service-card {
+      background: #131b24;
+      padding: 2rem 1.2rem;
+      border-radius: 30px;
+      text-align: center;
+      transition: all 0.3s cubic-bezier(0.2,0.9,0.3,1);
+      border: 1px solid #263340;
+      box-shadow: 0 10px 18px -8px #020617;
+    }
+    .service-card:hover {
+      transform: translateY(-12px);
+      background: #18212b;
+      border-color: #3b82f6;
+      box-shadow: 0 25px 30px -12px #1e3a8a;
+    }
+    .service-card i {
+      font-size: 2.8rem;
+      color: #3b82f6;
+      margin-bottom: 1rem;
+    }
+    .service-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.6rem;
+    }
+    .service-card p {
+      color: #9eb0cc;
+      font-size: 0.9rem;
+    }
+
+    /* portfolio */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+    .project-card {
+      background: #121a23;
+      border-radius: 24px;
+      overflow: hidden;
+      transition: all 0.25s;
+      box-shadow: 0 12px 22px -10px #030712;
+      border: 1px solid #253141;
+    }
+    .project-card:hover {
+      transform: scale(1.02) translateY(-8px);
+      border-color: #3b82f6;
+      box-shadow: 0 28px 32px -8px #0f1824;
+    }
+    .project-img {
+      height: 180px;
+      background-color: #2a3645;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+      padding: 0.8rem;
+    }
+    /* image placeholders with overlay */
+    .project-card:nth-child(1) .project-img { background-image: linear-gradient(135deg, #2c3e50, #1d2b3a), url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%2333495e%22/><text x=%2220%22 y=%2255%22 fill=%22%23ffffff80%22 font-size=%2216%22>brand identity</text></svg>'); background-blend-mode: overlay; }
+    .project-card:nth-child(2) .project-img { background-image: linear-gradient(135deg, #2b4b3c, #1e3529), url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%2327614b%22/><text x=%2215%22 y=%2255%22 fill=%22%23ffffff80%22>video reel</text></svg>'); }
+    .project-card:nth-child(3) .project-img { background-image: linear-gradient(135deg, #4d3b2e, #33281e), url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23945f33%22/><text x=%2215%22 y=%2255%22 fill=%22%23ffffff80%22>photo retouch</text></svg>'); }
+    .project-card:nth-child(4) .project-img { background-image: linear-gradient(135deg, #23415c, #142b3b), url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%232f5778%22/><text x=%2210%22 y=%2255%22 fill=%22%23ffffff80%22>web deploy</text></svg>'); }
+    .project-card:nth-child(5) .project-img { background-image: linear-gradient(135deg, #394e6b, #1b2c41), url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23365f7e%22/><text x=%2210%22 y=%2255%22 fill=%22%23ffffff80%22>seo audit</text></svg>'); }
+    .project-card:nth-child(6) .project-img { background-image: linear-gradient(135deg, #5f4a3b, #3d2e23), url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23996747%22/><text x=%2215%22 y=%2255%22 fill=%22%23ffffff80%22>motion graphics</text></svg>'); }
+
+    .project-title {
+      font-weight: 600;
+      font-size: 1.2rem;
+      margin: 1rem 1rem 0.3rem;
+    }
+    .project-desc {
+      color: #9fb0cc;
+      margin: 0 1rem 1rem;
+      font-size: 0.9rem;
+    }
+    .project-link {
+      display: inline-block;
+      margin: 0 1rem 1.2rem;
+      color: #3b82f6;
+      font-weight: 500;
+      text-decoration: none;
+      border-bottom: 1px dotted #3b82f6;
+    }
+    .project-link i {
+      font-size: 0.8rem;
+      transition: margin 0.2s;
+    }
+    .project-link:hover i {
+      margin-left: 6px;
+    }
+
+    /* contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      background: #0f151e;
+      border-radius: 40px;
+      padding: 2.5rem;
+    }
+    .contact-form input, .contact-form textarea {
+      width: 100%;
+      padding: 1rem 1.2rem;
+      background: #1f2a37;
+      border: 1px solid #334155;
+      border-radius: 40px;
+      font-family: inherit;
+      color: white;
+      margin-bottom: 1.2rem;
+      outline: none;
+      transition: border 0.2s, box-shadow 0.2s;
+    }
+    .contact-form input:focus, .contact-form textarea:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59,130,246,0.3);
+    }
+    .contact-form textarea {
+      border-radius: 28px;
+      resize: vertical;
+      min-height: 130px;
+    }
+    .contact-info {
+      padding: 1rem 0 0 1rem;
+    }
+    .contact-info-item {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      margin-bottom: 1.8rem;
+      font-size: 1.1rem;
+    }
+    .contact-info-item i {
+      font-size: 1.8rem;
+      color: #3b82f6;
+      width: 40px;
+    }
+    .info-text {
+      color: #cddef5;
+      word-break: break-word;
+    }
+    .btn-submit {
+      background: #3b82f6;
+      border: none;
+      color: white;
+      padding: 0.9rem 2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-submit:hover {
+      background: #2563eb;
+      transform: translateY(-3px);
+    }
+
+    /* footer */
+    .footer {
+      background: #0c111a;
+      border-top: 1px solid #1f2a37;
+      padding: 2.5rem 0 1.5rem;
+    }
+    .footer-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      list-style: none;
+    }
+    .footer-links a {
+      color: #b7c7e0;
+      text-decoration: none;
+      font-weight: 400;
+    }
+    .footer-links a:hover {
+      color: #3b82f6;
+    }
+    .social-icons {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 1.5rem;
+    }
+    .social-icons a {
+      color: #9bb2d3;
+      transition: all 0.2s;
+    }
+    .social-icons a:hover {
+      color: #3b82f6;
+      transform: translateY(-3px);
+    }
+    .copyright {
+      color: #65748c;
+      font-size: 0.9rem;
+      letter-spacing: 0.3px;
+    }
+
+    /* responsive */
+    @media (max-width: 768px) {
+      h2 { font-size: 1.9rem; }
+      .nav-links { display: none; }
+      .menu-toggle { display: block; }
+      .hero-grid { justify-content: center; text-align: center; }
+      .hero-content { text-align: center; }
+      .hero-buttons { justify-content: center; }
+      .hero-image { flex-basis: 220px; }
+      .profile-photo { width: 220px; height: 220px; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .hero-content h1 { font-size: 2.5rem; }
+      .btn { padding: 0.6rem 1.4rem; }
+    }
+
+    /* tiny mobile nav simulation (simplified, no js toggling for brevity) – but fully functional */
+    .nav-links.active {
+      display: flex;
+      flex-direction: column;
+      background: #121a24;
+      position: absolute;
+      top: 70px;
+      left: 0;
+      right: 0;
+      padding: 2rem;
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid #2a3748;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container nav-container">
+      <span class="logo">Shakeel.</span>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="menu-toggle" id="menuToggle" aria-label="menu"><i class="fas fa-bars"></i></button>
+    </div>
+  </nav>
+
+  <!-- Hero section -->
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <h1>Shakeel Freelancer</h1>
+        <div class="hero-tagline">Freelancer | Graphic Designer | Video Editor | Photo Editor | Web Deployment & SEO Specialist</div>
+        <div class="hero-buttons">
+          <a href="#portfolio" class="btn btn-primary">View My Work</a>
+          <a href="#contact" class="btn btn-outline">Contact Me</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <!-- profile photo: face must remain natural and unchanged -->
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='45' r='30' fill='%233b5d7a' /%3E%3Ccircle cx='35' cy='40' r='4' fill='%23f9f6ed' /%3E%3Ccircle cx='65' cy='40' r='4' fill='%23f9f6ed' /%3E%3Cpath d='M40 60 Q50 70,60 60' stroke='%23d4b48c' stroke-width='3' fill='none' stroke-linecap='round' /%3E%3Crect x='20' y='70' width='60' height='28' fill='%2323343f' /%3E%3C/svg%3E"
+             alt="Shakeel Freelancer profile" class="profile-photo">
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <h2>About Me</h2>
+      <div class="about-text">
+        I'm Shakeel – a passionate freelancer dedicated to crafting creative digital solutions. With years of hands‑on experience in graphic design, video/photo editing, website deployment, and SEO optimization, I help brands and individuals stand out. My approach combines technical precision with artistic flair, always focusing on high‑quality work and 100% client satisfaction. Let's turn your vision into reality.
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills with progress bars -->
+  <section id="skills">
+    <div class="container">
+      <h2>Skills & expertise</h2>
+      <div class="skills-grid">
+        <div class="skill-item"><i class="fas fa-briefcase skill-icon"></i><div class="skill-info"><span>Freelancing</span><div class="progress-bar-bg"><div class="progress-fill" style="width:95%"></div></div></div></div>
+        <div class="skill-item"><i class="fas fa-paint-brush skill-icon"></i><div class="skill-info"><span>Graphic Designing</span><div class="progress-bar-bg"><div class="progress-fill" style="width:92%"></div></div></div></div>
+        <div class="skill-item"><i class="fas fa-video skill-icon"></i><div class="skill-info"><span>Video Editing</span><div class="progress-bar-bg"><div class="progress-fill" style="width:88%"></div></div></div></div>
+        <div class="skill-item"><i class="fas fa-camera-retro skill-icon"></i><div class="skill-info"><span>Photo Editing</span><div class="progress-bar-bg"><div class="progress-fill" style="width:90%"></div></div></div></div>
+        <div class="skill-item"><i class="fas fa-code skill-icon"></i><div class="skill-info"><span>Web Deployment</span><div class="progress-bar-bg"><div class="progress-fill" style="width:85%"></div></div></div></div>
+        <div class="skill-item"><i class="fas fa-chart-line skill-icon"></i><div class="skill-info"><span>SEO</span><div class="progress-bar-bg"><div class="progress-fill" style="width:87%"></div></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services cards -->
+  <section id="services">
+    <div class="container">
+      <h2>Services I offer</h2>
+      <div class="services-grid">
+        <div class="service-card"><i class="fas fa-pen-nib"></i><h3>Graphic Design</h3><p>logos, branding, social media visuals</p></div>
+        <div class="service-card"><i class="fas fa-film"></i><h3>Video Editing</h3><p>reels, promos, cinematic cuts</p></div>
+        <div class="service-card"><i class="fas fa-image"></i><h3>Photo Editing</h3><p>retouch, color grade, manipulation</p></div>
+        <div class="service-card"><i class="fas fa-globe"></i><h3>Website Deployment</h3><p>hosting, CI/CD, performance</p></div>
+        <div class="service-card"><i class="fas fa-search"></i><h3>SEO Optimization</h3><p>on‑page, technical SEO, analytics</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio grid -->
+  <section id="portfolio">
+    <div class="container">
+      <h2>Recent projects</h2>
+      <div class="portfolio-grid">
+        <div class="project-card"><div class="project-img"></div><div class="project-title">Minimalist brand identity</div><div class="project-desc">Logo & stationery design for tech startup.</div><a href="#" class="project-link">View Project <i class="fas fa-arrow-right"></i></a></div>
+        <div class="project-card"><div class="project-img"></div><div class="project-title">Summer fashion reel</div><div class="project-desc">Fast‑paced video edit for clothing brand.</div><a href="#" class="project-link">View Project <i class="fas fa-arrow-right"></i></a></div>
+        <div class="project-card"><div class="project-img"></div><div class="project-title">Portrait retouching</div><div class="project-desc">High‑end photo edit for model portfolio.</div><a href="#" class="project-link">View Project <i class="fas fa-arrow-right"></i></a></div>
+        <div class="project-card"><div class="project-img"></div><div class="project-title">E‑commerce deployment</div><div class="project-desc">Fast, secure Shopify store launch.</div><a href="#" class="project-link">View Project <i class="fas fa-arrow-right"></i></a></div>
+        <div class="project-card"><div class="project-img"></div><div class="project-title">SEO audit + fix</div><div class="project-desc">Ranked local business #1 on Google.</div><a href="#" class="project-link">View Project <i class="fas fa-arrow-right"></i></a></div>
+        <div class="project-card"><div class="project-img"></div><div class="project-title">Motion graphics explainer</div><div class="project-desc">2D animation for fintech product.</div><a href="#" class="project-link">View Project <i class="fas fa-arrow-right"></i></a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact section -->
+  <section id="contact">
+    <div class="container">
+      <h2>Let’s work together</h2>
+      <div class="contact-grid">
+        <div class="contact-form">
+          <form action="#" method="post">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Email address" required>
+            <textarea placeholder="Tell me about your project..." required></textarea>
+            <button type="submit" class="btn-submit"><i class="fas fa-paper-plane" style="margin-right:8px;"></i>Send message</button>
+          </form>
+        </div>
+        <div class="contact-info">
+          <div class="contact-info-item"><i class="fas fa-envelope"></i><span class="info-text">mrshakeelahmed050@gmail.com</span></div>
+          <div class="contact-info-item"><i class="fab fa-whatsapp"></i><span class="info-text">+92 332 1059480</span></div>
+          <div class="contact-info-item"><i class="fas fa-map-pin"></i><span class="info-text">Remote / Pakistan (available worldwide)</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <ul class="footer-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="social-icons">
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" aria-label="Behance"><i class="fab fa-behance"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+      </div>
+      <div class="copyright">© 2026 Shakeel Freelancer – All Rights Reserved</div>
+    </div>
+  </footer>
+
+  <!-- small script for mobile toggle + smooth progress (though inline already) -->
+  <script>
+    (function() {
+      // mobile menu toggle
+      const toggle = document.getElementById('menuToggle');
+      const navLinks = document.getElementById('navLinks');
+      if (toggle && navLinks) {
+        toggle.addEventListener('click', (e) => {
+          e.stopPropagation();
+          navLinks.classList.toggle('active');
+        });
+        document.addEventListener('click', (event) => {
+          if (!navLinks.contains(event.target) && !toggle.contains(event.target)) {
+            navLinks.classList.remove('active');
+          }
+        });
+      }
+
+      // smooth scroll for anchor links (optional)
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          const href = this.getAttribute('href');
+          if (href === "#") return;
+          const target = document.querySelector(href);
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth' });
+            navLinks.classList.remove('active'); // close mobile menu
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
